@@ -1,0 +1,41 @@
+id,employee,submitted_date,amount_eur,description,document
+1,Petar,2026-12-04,22.00,"Lunch with client, Beta Ltd",document_761.pdf
+2,Đorđe,2026-12-12,480.00,Annual license for a development tool,document_506.pdf
+3,Nikola,2026-12-07,110.00,"Conference in Belgrade, 1 night",document_719.pdf
+4,Jovan,2026-12-08,60.00,"Lunch with client, Omega Ltd",document_453.pdf
+5,Tamara,2026-12-11,150.00,Venue for a client presentation,document_188.pdf
+6,Jelena,2026-12-14,25.00,Lunch during the workday,document_312.pdf
+7,Đorđe,2026-12-03,80.00,License for project management software,document_180.pdf
+8,Ana,2026-12-03,18.00,Lunch during the workday,document_391.pdf
+9,Marko,2026-12-02,95.00,"Lunch with client, Delta Ltd",document_832.pdf
+10,Ana,2026-12-14,90.00,Headset for online meetings,document_458.pdf
+11,Milica,2026-12-10,60.00,misc,document_183.pdf
+12,Petar,2026-12-10,200.00,Keyboard and mouse,document_248.pdf
+13,Ivan,2026-12-12,30.00,Bus to the airport,document_858.pdf
+14,Đorđe,2026-12-11,49.00,"UI icon pack, one-time license",document_783.pdf
+15,Sara,2026-12-15,-20.00,Refund for a returned mouse,document_481.pdf
+16,Jovan,2026-12-11,115.00,"Accommodation in Vienna, trade fair",document_912.pdf
+17,Vuk,2026-12-04,140.00,"Business trip Belgrade, 1 night",document_894.pdf
+18,Sara,2026-12-10,450.00,Laptop for work,document_191.pdf
+19,Luka,2026-12-08,24.80,"Lunch with client, Muller GmbH",document_442.pdf
+20,Tamara,2026-12-15,14.00,taxi to meetng with cleint,document_945.pdf
+21,Milica,2026-12-16,40.00,Business card printing,document_299.pdf
+22,Nikola,2026-12-10,300.00,Client meeting in Amsterdam,document_705.pdf
+23,Ana,2026-12-01,18.00,Lunch during the workday,document_479.pdf
+24,Petar,2026-12-16,9.00,"Airport bus to city centre, Budapest",document_496.pdf
+25,Milica,2026-12-09,40.00,Business card printing,document_382.pdf
+26,Jelena,2026-12-07,150.00,Online course and technical book,document_631.pdf
+27,Vuk,2026-12-14,100.00,Contract translation for a client,document_471.pdf
+28,Ivan,2026-12-03,40.00,Dinner on a business trip,document_554.pdf
+29,Vuk,2026-12-13,45.00,Expenses,document_538.pdf
+30,Sara,2026-12-16,530.00,"Laptop, license and setup for a new colleague",document_969.pdf
+31,Milica,2026-12-15,35.00,"Coworking space, workday in Ljubljana",document_641.pdf
+32,Ivan,2026-12-02,12.00,"Bus to Belgrade, client meeting",document_197.pdf
+33,Jelena,2026-12-12,12.00,"Taxi, business meeting",document_461.pdf
+34,Sara,2026-12-03,150.00,Monitor for work,document_304.pdf
+35,Luka,2026-12-16,-12.00,Refund for cancelled plan,document_241.pdf
+36,Jelena,2026-12-09,120.00,Room for a team workshop,document_754.pdf
+37,Teodora,2026-12-09,59.90,"Train Berlin - Hamburg, client visit",document_738.pdf
+38,Luka,2026-12-04,12.00,Monthly license for note-taking tool,document_156.pdf
+39,Teodora,2026-12-01,30.00,Monthly city transport pass,document_844.pdf
+40,Ana,2026-12-11,6.00,"Breakfast, business trip",document_289.pdf
