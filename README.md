@@ -94,6 +94,26 @@ code makes them exact and testable, and every decision can be traced to a named 
 - Model responses are **cached** in `.cache/llm/`, keyed by model + prompt + document, so re-runs
   use no quota and give the same results. Use `--no-cache` to force fresh calls.
 
+## Results of the committed run
+
+`results.csv` was produced by a real Gemini run (`gemini-flash-lite-latest`; several HTTP 503s
+during the run were retried automatically): **22 APPROVED, 5 REJECTED, 13 MANUAL_REVIEW**.
+Examples of what the AI step caught:
+
+| Claim | What happened |
+|---|---|
+| #1 "Lunch with client" | Receipt is only beer and plum brandy → REJECTED (alcohol) |
+| #10 "Headset for online meetings" | Receipt is a game controller + video game → REJECTED (personal) |
+| #33 "Taxi, business meeting" | Ride at 03:10 on a Saturday → MANUAL_REVIEW (doubtful purpose) |
+| #8/#23, #21/#25 | Same receipt submitted twice → MANUAL_REVIEW for both |
+| #13 "Bus to the airport" | Claimed 30.00, ticket is 10.00 → MANUAL_REVIEW, amount reported as 10.00 |
+| #17 hotel 140 EUR | Room 110 + dinner 20 + parking 10 → accommodation, 110/night → APPROVED |
+| #22 Amsterdam | 2 nights × 150 EUR → REJECTED (over 120/night) |
+| #11 "misc", #29 "Expenses" | No business purpose → MANUAL_REVIEW |
+
+A known borderline case: #36, a "workshop room" invoiced by a car dealership, was approved. A human
+might flag the unusual vendor. This is the kind of case the self-consistency idea below is meant to catch.
+
 ## What I would improve with more time
 
 - **Ground-truth evaluation set**: label the 40 claims by hand and report accuracy per field

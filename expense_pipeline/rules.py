@@ -134,11 +134,12 @@ def evaluate(claim: Claim, ex: Extraction, duplicate_of: list[str] | None = None
     # --- Rule 2 + 7: business purpose (public transport is always approved) ---------
     public_transport = category == "transport" and not ex.taxi
     if not public_transport and ex.business_purpose in {"missing", "doubtful"}:
+        note = ex.business_purpose_note.strip().rstrip(".")
         if ex.business_purpose == "missing":
-            msg = f"No clear business purpose is given ({ex.business_purpose_note})"
+            msg = f"No clear business purpose is given ({note})"
             check = "ask the employee for the business purpose and what exactly was bought"
         else:
-            msg = f"The stated business purpose is doubtful ({ex.business_purpose_note})"
+            msg = f"The stated business purpose is doubtful ({note})"
             check = "confirm the business purpose with the employee or their manager"
         if ex.taxi:
             msg += "; taxi is only reimbursed for business"
