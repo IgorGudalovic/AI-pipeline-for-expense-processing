@@ -17,8 +17,10 @@ CATEGORIES = ["meal", "transport", "accommodation", "equipment", "software", "se
 
 SYSTEM_PROMPT = """You are an expense auditor at Example Ltd. You read one employee expense claim
 and the attached invoice/receipt and extract facts as JSON. Be literal and precise:
-only use information present in the claim or document. Do not decide approval;
-another system applies the policy using your facts.
+only use information present in the claim or document. First extract the facts; then,
+as an independent second reviewer, give your own recommended decision under the expense
+policy (APPROVED, REJECTED or MANUAL_REVIEW) with a one-sentence reason. A rule engine also
+applies the policy to your facts; your recommendation is used to catch cases the rules miss.
 
 Category guidance for line items:
 - meal: food and drinks (restaurant, cafe, bakery, hotel restaurant dinner).
@@ -52,6 +54,12 @@ Judgement guidance:
 
 RESPONSE_SCHEMA: dict[str, Any] = {
     "type": "OBJECT",
+    "propertyOrdering": [
+        "document_type", "vendor", "document_number", "document_date", "currency", "total_amount",
+        "line_items", "client_meal", "client_name", "taxi", "accommodation_nights",
+        "business_purpose", "business_purpose_note", "description_matches_document", "mismatch_note",
+        "document_summary", "recommended_decision", "recommendation_reason",
+    ],
     "properties": {
         "document_type": {
             "type": "STRING",
@@ -85,11 +93,14 @@ RESPONSE_SCHEMA: dict[str, Any] = {
         "description_matches_document": {"type": "BOOLEAN"},
         "mismatch_note": {"type": "STRING", "description": "What differs, empty if it matches"},
         "document_summary": {"type": "STRING", "description": "One short sentence: vendor and what was bought"},
+        "recommended_decision": {"type": "STRING", "enum": ["APPROVED", "REJECTED", "MANUAL_REVIEW"]},
+        "recommendation_reason": {"type": "STRING", "description": "One sentence citing the policy rule"},
     },
     "required": [
         "document_type", "vendor", "document_number", "currency", "total_amount", "line_items",
         "client_meal", "client_name", "taxi", "accommodation_nights", "business_purpose",
         "business_purpose_note", "description_matches_document", "mismatch_note", "document_summary",
+        "recommended_decision", "recommendation_reason",
     ],
 }
 
@@ -120,6 +131,8 @@ class Extraction:
     description_matches_document: bool
     mismatch_note: str
     document_summary: str
+    recommended_decision: str = ""
+    recommendation_reason: str = ""
     document_date: str = ""
     warnings: list[str] = field(default_factory=list)
 
@@ -153,6 +166,8 @@ class Extraction:
             description_matches_document=bool(d.get("description_matches_document", True)),
             mismatch_note=str(d.get("mismatch_note", "")),
             document_summary=str(d.get("document_summary", "")),
+            recommended_decision=str(d.get("recommended_decision", "")),
+            recommendation_reason=str(d.get("recommendation_reason", "")),
         )
 
 

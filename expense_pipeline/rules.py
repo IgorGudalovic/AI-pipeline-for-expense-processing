@@ -210,6 +210,16 @@ def evaluate(claim: Claim, ex: Extraction, duplicate_of: list[str] | None = None
         elif doc_total > 0:
             notes.append(f"{category} purchase of {doc_total:.2f} EUR is within the {PURCHASE_REVIEW_THRESHOLD:.0f} EUR limit")
 
+    # --- AI second opinion ----------------------------------------------------------
+    # The rules never approve something the AI reviewer objects to: escalate to a human.
+    if decide(findings) == APPROVED and ex.recommended_decision in {REJECTED, MANUAL_REVIEW}:
+        reason = ex.recommendation_reason.strip().rstrip(".")
+        findings.append(Finding(
+            MANUAL_REVIEW,
+            f"The rules found no violation, but the AI reviewer recommends {ex.recommended_decision}: {reason}.",
+            "decide whether the AI reviewer's concern is valid",
+        ))
+
     decision = decide(findings)
     reasoning = build_reasoning(decision, ex, findings, notes)
     return Result(claim.id, category, round(amount, 2), decision, reasoning, findings)

@@ -111,3 +111,11 @@ def test_text_total_overrides_model_total_and_flags_item_mismatch():
     r = evaluate(claim(50), ex([item(30, "meal")], total=50), text_total=50.0)
     assert r.decision in (MANUAL_REVIEW, REJECTED)
     assert any("add up" in f.message for f in r.findings)
+
+
+def test_ai_objection_escalates_approval_but_never_overrides_rules():
+    objecting = ex([item(25, "meal")], recommended_decision=REJECTED, recommendation_reason="looks personal")
+    assert evaluate(claim(25), objecting).decision == MANUAL_REVIEW
+    # AI saying APPROVED cannot rescue a rule violation.
+    lenient = ex([item(40, "meal")], recommended_decision=APPROVED)
+    assert evaluate(claim(40), lenient).decision == REJECTED

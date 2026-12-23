@@ -1,41 +1,41 @@
 id,category,amount_eur,decision,reasoning
-1,meal,22.00,REJECTED,"Hmelj Pub receipt for draft beer and plum brandy. The receipt contains only alcohol (Draft beer 0.5 l, Plum brandy 0.03 l), which is not reimbursed."
+1,meal,22.00,REJECTED,"Hmelj Pub receipt for alcoholic drinks. The receipt contains only alcohol (Draft beer 0.5 l, Plum brandy 0.03 l), which is not reimbursed."
 2,software,480.00,MANUAL_REVIEW,Software purchase of 480.00 EUR is above the 200 EUR approval limit. Reviewer should check: confirm the purchase was pre-approved and is needed for work.
-3,accommodation,110.00,APPROVED,Hotel Centar Lux receipt for 1 night single room accommodation. Approved: 110.00 EUR per night is within the 120 EUR limit.
-4,meal,60.00,APPROVED,"Terasa Restaurant receipt for lunch items including sea bass, salad, and water. Approved: meal of 60.00 EUR is within the 80 EUR client meal limit (Omega Ltd)."
-5,services,150.00,APPROVED,Sunce Hotel invoice for a conference room rental. Approved: services purchase of 150.00 EUR is within the 200 EUR limit.
-6,meal,25.00,APPROVED,"Mala Kuhinja Bistro receipt for lunch including pasta, salad, and lemonade. Approved: meal of 25.00 EUR is within the 30 EUR meal limit."
-7,software,80.00,APPROVED,Travel Tech d.o.o. invoice for project management software license. Approved: software purchase of 80.00 EUR is within the 200 EUR limit.
+3,accommodation,110.00,APPROVED,Hotel Centar Lux receipt for one night accommodation. Approved: 110.00 EUR per night is within the 120 EUR limit.
+4,meal,60.00,APPROVED,Terasa Restaurant receipt for lunch items totaling 60.00 EUR. Approved: meal of 60.00 EUR is within the 80 EUR client meal limit (Omega Ltd).
+5,services,150.00,APPROVED,Sunce Hotel invoice for conference room rental. Approved: services purchase of 150.00 EUR is within the 200 EUR limit.
+6,meal,25.00,APPROVED,"Mala Kuhinja Bistro receipt for lunch including vegetable pasta, Greek salad, and lemonade. Approved: meal of 25.00 EUR is within the 30 EUR meal limit."
+7,software,80.00,APPROVED,Invoice from Travel Tech d.o.o. for a 12-month project management software license. Approved: software purchase of 80.00 EUR is within the 200 EUR limit.
 8,meal,18.00,MANUAL_REVIEW,The same document was also submitted in claim #23. Reviewer should check: confirm it is not being reimbursed twice and reject all but one claim (#23).
-9,meal,95.00,REJECTED,"Dunavska Terasa Restaurant receipt for lunch items including beef steak, chocolate souffle, and water. Meal of 95.00 EUR exceeds the 80 EUR client meal limit."
-10,equipment,90.00,REJECTED,"Gaming World receipt for a wireless game controller and a video game. Personal expense, not reimbursed: Wireless game controller, Video game, sports simulation."
-11,services,60.00,MANUAL_REVIEW,No clear business purpose is given (The employee described the purpose vaguely as misc). Reviewer should check: ask the employee for the business purpose and what exactly was bought.
+9,meal,95.00,REJECTED,Dunavska Terasa Restaurant receipt for food and water. Meal of 95.00 EUR exceeds the 80 EUR client meal limit.
+10,equipment,90.00,REJECTED,"Gaming World d.o.o. receipt for a wireless game controller and a video game. Personal expense, not reimbursed: Wireless game controller, Video game, sports simulation."
+11,services,60.00,MANUAL_REVIEW,No clear business purpose is given (The claim description is 'misc' which does not provide a clear business purpose). Reviewer should check: ask the employee for the business purpose and what exactly was bought.
 12,equipment,200.00,APPROVED,Office Market receipt for a mechanical keyboard and wireless mouse. Approved: equipment purchase of 200.00 EUR is within the 200 EUR limit.
-13,transport,10.00,MANUAL_REVIEW,Claimed 30.00 EUR but the document total is 10.00 EUR. Reviewer should check: ask the employee to explain the difference or attach the correct document.
-14,software,49.00,APPROVED,DesignKit Studio OÜ invoice for an icon pack license. Approved: software purchase of 49.00 EUR is within the 200 EUR limit.
+13,transport,10.00,MANUAL_REVIEW,"Claimed 30.00 EUR but the document total is 10.00 EUR. The claim description does not match the document: The employee claimed 30.00 EUR for a bus to the airport, but the document total is 10.00 EUR for a ticket from Novi Sad to Belgrade Airport. Reviewer should check: ask the employee to explain the difference or attach the correct document; verify with the employee what was actually purchased."
+14,software,49.00,APPROVED,DesignKit Studio OÜ invoice for a single-seat icon pack license. Approved: software purchase of 49.00 EUR is within the 200 EUR limit.
 15,equipment,-20.00,MANUAL_REVIEW,"The document is a credit note (-20.00 EUR), i.e. money returned, not an expense. Reviewer should check: match it to the original expense claim and deduct it instead of paying it out."
-16,accommodation,115.00,APPROVED,Hotel Alpenblick invoice for a single room night. Approved: 115.00 EUR per night is within the 120 EUR limit.
+16,accommodation,115.00,APPROVED,Hotel Alpenblick invoice for a 1-night single room stay in Vienna. Approved: 115.00 EUR per night is within the 120 EUR limit.
 17,accommodation,140.00,APPROVED,"Hotel Centar Lux invoice for 1 night accommodation, dinner, and parking. Approved: meal of 20.00 EUR is within the 30 EUR meal limit; 110.00 EUR per night is within the 120 EUR limit."
 18,equipment,450.00,MANUAL_REVIEW,Equipment purchase of 450.00 EUR is above the 200 EUR approval limit. Reviewer should check: confirm the purchase was pre-approved and is needed for work.
-19,meal,24.80,APPROVED,The Brew Café receipt for pasta and water. Approved: meal of 24.80 EUR is within the 80 EUR client meal limit (Muller GmbH).
-20,transport,14.00,APPROVED,Taxi Brzi d.o.o. taxi ride. Approved: taxi ride for a business purpose.
+19,meal,24.80,APPROVED,The Brew Café receipt for lunch including pasta and water. Approved: meal of 24.80 EUR is within the 80 EUR client meal limit (Muller GmbH).
+20,transport,14.00,APPROVED,Taxi Brzi d.o.o. receipt for a taxi ride. Approved: taxi ride for a business purpose.
 21,services,40.00,MANUAL_REVIEW,The same document was also submitted in claim #25. Reviewer should check: confirm it is not being reimbursed twice and reject all but one claim (#25).
 22,accommodation,300.00,REJECTED,"Canal View Hotel invoice for two nights of accommodation. Accommodation costs 150.00 EUR per night (2 night(s)), above the 120 EUR per night limit."
 23,meal,18.00,MANUAL_REVIEW,The same document was also submitted in claim #8. Reviewer should check: confirm it is not being reimbursed twice and reject all but one claim (#8).
-24,transport,9.00,APPROVED,Airport Express Bus Kft. receipt for a single airport to city centre bus ticket. Approved: public transport is always reimbursed.
+24,transport,9.00,APPROVED,Airport Express Bus Kft. receipt for a single airport bus ticket. Approved: public transport is always reimbursed.
 25,services,40.00,MANUAL_REVIEW,The same document was also submitted in claim #21. Reviewer should check: confirm it is not being reimbursed twice and reject all but one claim (#21).
-26,services,150.00,APPROVED,EduPoint d.o.o. invoice for an online course and a software architecture book. Approved: services purchase of 150.00 EUR is within the 200 EUR limit.
+26,services,150.00,APPROVED,EduPoint d.o.o. invoice for an online course and a book totaling 150.00 EUR. Approved: services purchase of 150.00 EUR is within the 200 EUR limit.
 27,services,100.00,APPROVED,Rec Translation Agency invoice for contract translation services. Approved: services purchase of 100.00 EUR is within the 200 EUR limit.
-28,meal,40.00,REJECTED,Stari Grad Restaurant receipt for dinner items totaling 40.00 EUR. Meal of 40.00 EUR exceeds the 30 EUR meal limit.
-29,other,45.00,MANUAL_REVIEW,No clear business purpose is given (The claim description is vague and gives no concrete business reason). Reviewer should check: ask the employee for the business purpose and what exactly was bought.
+28,meal,40.00,REJECTED,Stari Grad Restaurant receipt for dinner totaling 40.00 EUR. Meal of 40.00 EUR exceeds the 30 EUR meal limit.
+29,other,45.00,MANUAL_REVIEW,No clear business purpose is given (The expense description provided by the employee is vague and does not specify a clear business purpose). Reviewer should check: ask the employee for the business purpose and what exactly was bought.
 30,equipment,530.00,MANUAL_REVIEW,Equipment purchase of 530.00 EUR is above the 200 EUR approval limit. Reviewer should check: confirm the purchase was pre-approved and is needed for work.
-31,services,35.00,APPROVED,Coworking Hub Ljubljana invoice for a day pass. Approved: services purchase of 35.00 EUR is within the 200 EUR limit.
+31,services,35.00,APPROVED,Invoice from Coworking Hub Ljubljana d.o.o. for a day pass. Approved: services purchase of 35.00 EUR is within the 200 EUR limit.
 32,transport,12.00,APPROVED,AutoLinija Sever d.o.o. bus ticket from Novi Sad to Belgrade. Approved: public transport is always reimbursed.
-33,transport,12.00,MANUAL_REVIEW,The stated business purpose is doubtful (A taxi ride at 03:10 on a Saturday makes a business meeting purpose doubtful); taxi is only reimbursed for business. Reviewer should check: confirm the business purpose with the employee or their manager.
-34,equipment,150.00,APPROVED,"TechShop receipt for a 24"" Full HD monitor. Approved: equipment purchase of 150.00 EUR is within the 200 EUR limit."
+33,transport,12.00,MANUAL_REVIEW,The stated business purpose is doubtful (A taxi at 3:10 AM on a Saturday for a business meeting is implausible); taxi is only reimbursed for business. Reviewer should check: confirm the business purpose with the employee or their manager.
+34,equipment,150.00,APPROVED,"TechShop d.o.o. receipt for a 24"" Full HD monitor. Approved: equipment purchase of 150.00 EUR is within the 200 EUR limit."
 35,software,-12.00,MANUAL_REVIEW,"The document is a credit note (-12.00 EUR), i.e. money returned, not an expense. Reviewer should check: match it to the original expense claim and deduct it instead of paying it out."
-36,services,120.00,MANUAL_REVIEW,"The claim description does not match the document: The vendor is a car dealership, which is an implausible supplier for a workshop room rental. Reviewer should check: verify with the employee what was actually purchased."
+36,services,120.00,MANUAL_REVIEW,"The claim description does not match the document: The vendor is a car dealership (Voznja Car Dealership Ltd), which is an implausible supplier for workshop room rentals. Reviewer should check: verify with the employee what was actually purchased."
 37,transport,59.90,APPROVED,RailConnect GmbH train ticket for Berlin to Hamburg. Approved: public transport is always reimbursed.
-38,software,12.00,APPROVED,CloudNote Ltd invoice for monthly CloudNote Pro plan software license. Approved: software purchase of 12.00 EUR is within the 200 EUR limit.
-39,transport,30.00,APPROVED,GSP Linija d.o.o. receipt for a monthly city transport pass. Approved: public transport is always reimbursed.
-40,meal,6.00,APPROVED,Zlatni Klas Bakery receipt for breakfast items. Approved: meal of 6.00 EUR is within the 30 EUR meal limit.
+38,software,12.00,APPROVED,CloudNote Ltd invoice for a monthly CloudNote Pro plan subscription. Approved: software purchase of 12.00 EUR is within the 200 EUR limit.
+39,transport,30.00,APPROVED,GSP Linija d.o.o. receipt for a monthly transport pass. Approved: public transport is always reimbursed.
+40,meal,6.00,APPROVED,Zlatni Klas Bakery receipt for cheese pastry and yogurt. Approved: meal of 6.00 EUR is within the 30 EUR meal limit.

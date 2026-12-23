@@ -5,6 +5,29 @@ it reads the attached PDF and decides on the **category**, the **amount in EUR**
 `APPROVED`, `REJECTED` or `MANUAL_REVIEW`, with a short reasoning a person can read.
 The output is `results.csv`.
 
+**TL;DR of the approach:** Gemini reads each document and acts as the *judge*: it classifies the line
+items, spots alcohol and personal items, assesses whether the business purpose is plausible, and checks
+that the description matches the receipt. It also gives its own recommended decision. A small
+deterministic rule engine then applies the policy's numbers (limits, duplicates, credit notes, amount
+match) to those facts. The final decision is the stricter of the two: the AI can always escalate a claim
+to a human, but it can never approve something the rules reject. Every reasoning line says which rule fired.
+
+### Who decides what
+
+| Policy rule | Decided by | How |
+|---|---|---|
+| Category (largest line-item total) | AI + code | AI categorises each line item, code sums them and picks the largest |
+| 1 Meal limits, client name | AI + code | AI: is it a client meal, who is the client. Code: 30 / 80 EUR limits |
+| 2 Public transport vs taxi for business | AI | AI: taxi or not, is the purpose plausible (e.g. 03:10 on a Saturday) |
+| 3 Accommodation per night | AI + code | AI: number of nights. Code: 120 EUR/night |
+| 4 Equipment/software/services > 200 | code | exact threshold, 200.00 is still approved |
+| 5 Alcohol, 6 Personal | AI | flags per line item (beer, brandy, video game, ...) |
+| 7 Clear business purpose | AI | `clear / doubtful / missing / personal`, plus a vendor plausibility check |
+| 8 Amount matches | code | claim vs the `TOTAL` parsed from the PDF text |
+| 9 Duplicates | code | file hash, text hash, vendor + document number |
+| 10 Credit note | AI + code | document type from AI, negative total from code |
+| Anything else | AI | second-opinion recommendation; an objection to an approval → `MANUAL_REVIEW` |
+
 ## How to run
 
 Requirements: Python 3.10+.
@@ -80,6 +103,13 @@ policy.md ──┘     (pdfplumber text)  (facts + judgements)    (hash / vendo
    - **Reasoning** is built from the rules that fired. For `MANUAL_REVIEW` it always ends with
      *"Reviewer should check: …"*. For `APPROVED` it says which limit was checked.
 
+**Evidence from the committed run:** the AI reviewer's own recommendation agreed with the final
+decision on 32/40 claims. Of the 8 disagreements, 4 are duplicates (the model sees only one claim, so it
+cannot know about the other submission). On claim #9 the model wrote *"95.00 EUR is greater than 80 EUR,
+thus it should be REJECTED"* and still output `APPROVED`. That is exactly why the numeric limits live in
+code. The other 3 (#13, #29, #36) were stricter than the rules (REJECTED vs MANUAL_REVIEW). The pipeline
+prints these disagreements at the end of every run.
+
 **Why split the work like this:** LLMs are good at reading and judging, but unreliable with
 thresholds and arithmetic ("is 200.00 over 200?", "per night or total?"). Keeping the limits in
 code makes them exact and testable, and every decision can be traced to a named rule.
@@ -126,6 +156,8 @@ MANUAL_REVIEW because the employee may be able to clarify, and a wrong rejection
 - **Partial approvals**: the policy only allows three outcomes. In practice you would approve the
   allowed part (e.g. a meal without the alcohol, or up to the meal limit) and show it as a separate amount.
 - **Currency conversion** using the ECB rate on the document date (now non-EUR goes to manual review).
+- **Cross-claim context for the AI**: give the model the employee's other claims, so it can reason about
+  duplicates and patterns itself.
 - **Self-consistency for borderline judgements**: run the business-purpose judgement 2–3 times
   (or with a stronger model) and send disagreements to manual review.
 - **Employee history**: catch duplicates across months and repeated patterns, and check that the

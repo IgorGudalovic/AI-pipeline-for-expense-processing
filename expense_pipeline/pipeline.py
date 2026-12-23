@@ -137,6 +137,14 @@ def run(args: argparse.Namespace) -> int:
     for r in results:
         counts[r.decision] += 1
     log.info("Wrote %s: %s", args.output, dict(counts))
+    compared = [(r, extractions[r.id]) for r in results if r.id in extractions and extractions[r.id].recommended_decision]
+    if compared:
+        agree = sum(r.decision == ex.recommended_decision for r, ex in compared)
+        log.info("AI reviewer agreed with the final decision on %d/%d claims", agree, len(compared))
+        for r, ex in compared:
+            if r.decision != ex.recommended_decision:
+                log.info("  claim %s: final %s, AI recommended %s (%s)", r.id, r.decision,
+                         ex.recommended_decision, ex.recommendation_reason)
     return 0
 
 
