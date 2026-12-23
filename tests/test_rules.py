@@ -101,3 +101,13 @@ def test_taxi_doubtful_purpose_manual_review():
 ])
 def test_primary_category(items, expected):
     assert primary_category(ex(items, total=0)) == expected
+
+
+def test_text_total_overrides_model_total_and_flags_item_mismatch():
+    # Model misread the total as 25 but the PDF says 18; items sum to 18.
+    r = evaluate(claim(18), ex([item(18, "meal")], total=25), text_total=18.0)
+    assert r.amount_eur == 18.0 and r.decision == APPROVED
+    # Items do not add up to the document total -> human check.
+    r = evaluate(claim(50), ex([item(30, "meal")], total=50), text_total=50.0)
+    assert r.decision in (MANUAL_REVIEW, REJECTED)
+    assert any("add up" in f.message for f in r.findings)

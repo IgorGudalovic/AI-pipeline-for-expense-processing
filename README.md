@@ -68,7 +68,9 @@ policy.md ──┘     (pdfplumber text)  (facts + judgements)    (hash / vendo
    So it also catches a re-scanned copy of the same receipt.
 4. **Policy engine** (`rules.py`, deterministic): applies the policy to the extracted facts.
    - **Category**: the category with the largest line-item total (computed in code, not guessed).
-   - **Amount**: the document total in EUR. When the claim differs, the document amount is reported.
+   - **Amount**: the document total in EUR, read **deterministically** from the `TOTAL … EUR` line of
+     the PDF text, so a model misreading cannot change the amount. When the AI line items do not add up
+     to that total, the claim goes to `MANUAL_REVIEW`. When the claim differs, the document amount is reported.
    - **Rules**: duplicates and credit notes → `MANUAL_REVIEW`. Alcohol-only or personal →
      `REJECTED`. Meals over 30 EUR (80 EUR with a client, client name required) → `REJECTED`.
      Accommodation over 120 EUR per night → `REJECTED`. Equipment/software/services over 200 EUR →
@@ -89,6 +91,8 @@ code makes them exact and testable, and every decision can be traced to a named 
 - **Retries** with exponential backoff and jitter on HTTP 429/500/502/503/504, network errors,
   timeouts and malformed model JSON. When the server sends a `retryDelay`, that delay is used.
   Non-retryable errors (400/401/403) fail immediately.
+- A **daily-quota** 429 (quota id `…PerDay…`) is recognised and the run stops calling the API
+  immediately instead of retrying every claim. The remaining claims go to `MANUAL_REVIEW`.
 - If a claim still fails, the batch **does not crash**: that claim becomes `MANUAL_REVIEW` with
   "Automatic processing failed …" and the rest is processed.
 - Model responses are **cached** in `.cache/llm/`, keyed by model + prompt + document, so re-runs
@@ -97,7 +101,7 @@ code makes them exact and testable, and every decision can be traced to a named 
 ## Results of the committed run
 
 `results.csv` was produced by a real Gemini run (`gemini-flash-lite-latest`; several HTTP 503s
-during the run were retried automatically): **22 APPROVED, 5 REJECTED, 13 MANUAL_REVIEW**.
+and one per-minute HTTP 429 during the run were retried automatically): **21 APPROVED, 5 REJECTED, 14 MANUAL_REVIEW**.
 Examples of what the AI step caught:
 
 | Claim | What happened |
@@ -110,9 +114,10 @@ Examples of what the AI step caught:
 | #17 hotel 140 EUR | Room 110 + dinner 20 + parking 10 → accommodation, 110/night → APPROVED |
 | #22 Amsterdam | 2 nights × 150 EUR → REJECTED (over 120/night) |
 | #11 "misc", #29 "Expenses" | No business purpose → MANUAL_REVIEW |
+| #36 "Room for a team workshop" | Invoiced by a car dealership → MANUAL_REVIEW (implausible vendor) |
 
-A known borderline case: #36, a "workshop room" invoiced by a car dealership, was approved. A human
-might flag the unusual vendor. This is the kind of case the self-consistency idea below is meant to catch.
+Debatable cases: #11/#29 (no purpose) and #13/#33 could also be read as REJECTED. I chose
+MANUAL_REVIEW because the employee may be able to clarify, and a wrong rejection is hard to undo.
 
 ## What I would improve with more time
 

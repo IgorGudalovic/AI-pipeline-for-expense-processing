@@ -35,10 +35,10 @@
       "taxi": false,
       "accommodation_nights": 0,
       "business_purpose": "clear",
-      "business_purpose_note": "The claim states lunch with a client.",
+      "business_purpose_note": "The employee stated a clear business purpose of having lunch with a client.",
       "description_matches_document": false,
-      "mismatch_note": "The employee claimed a meal (lunch), but the receipt only shows alcoholic drinks (beer and brandy).",
-      "document_summary": "Hmelj Pub receipt for beer and brandy.",
+      "mismatch_note": "The employee claims a lunch, but the receipt only lists alcoholic drinks (beer and brandy).",
+      "document_summary": "Hmelj Pub receipt for draft beer and plum brandy.",
       "document_date": "2026-12-04",
       "warnings": []
     },
@@ -47,7 +47,7 @@
       "category": "meal",
       "amount_eur": 22.0,
       "decision": "REJECTED",
-      "reasoning": "Hmelj Pub receipt for beer and brandy. The receipt contains only alcohol (Draft beer 0.5 l, Plum brandy 0.03 l), which is not reimbursed.",
+      "reasoning": "Hmelj Pub receipt for draft beer and plum brandy. The receipt contains only alcohol (Draft beer 0.5 l, Plum brandy 0.03 l), which is not reimbursed.",
       "findings": [
         {
           "severity": "REJECTED",
@@ -57,7 +57,7 @@
         },
         {
           "severity": "MANUAL_REVIEW",
-          "message": "The claim description does not match the document: The employee claimed a meal (lunch), but the receipt only shows alcoholic drinks (beer and brandy).",
+          "message": "The claim description does not match the document: The employee claims a lunch, but the receipt only lists alcoholic drinks (beer and brandy).",
           "check": "verify with the employee what was actually purchased",
           "blocking": false
         }
@@ -93,10 +93,10 @@
       "taxi": false,
       "accommodation_nights": 0,
       "business_purpose": "clear",
-      "business_purpose_note": "The employee stated a clear business purpose for a development tool license matching the invoice.",
+      "business_purpose_note": "The employee stated a clear business reason for an annual license for a development tool.",
       "description_matches_document": true,
       "mismatch_note": "",
-      "document_summary": "DevTools GmbH invoice for an annual development tool license.",
+      "document_summary": "DevTools GmbH invoice for an annual software license.",
       "document_date": "2026-12-12",
       "warnings": []
     },
@@ -133,7 +133,7 @@
       "total_amount": 110.0,
       "line_items": [
         {
-          "description": "Single room, 1 night",
+          "description": "Single room, 1 night (06.12-07.12)",
           "amount": 110.0,
           "category": "accommodation",
           "is_alcohol": false,
@@ -145,10 +145,10 @@
       "taxi": false,
       "accommodation_nights": 1,
       "business_purpose": "clear",
-      "business_purpose_note": "The employee stated attending a conference in Belgrade requiring 1 night stay.",
+      "business_purpose_note": "The expense is for 1 night at a hotel for a conference in Belgrade as stated in the claim.",
       "description_matches_document": true,
       "mismatch_note": "",
-      "document_summary": "Hotel Centar Lux receipt for a 1-night single room stay.",
+      "document_summary": "Hotel Centar Lux receipt for 1 night single room accommodation.",
       "document_date": "2026-12-07",
       "warnings": []
     },
@@ -157,7 +157,7 @@
       "category": "accommodation",
       "amount_eur": 110.0,
       "decision": "APPROVED",
-      "reasoning": "Hotel Centar Lux receipt for a 1-night single room stay. Approved: 110.00 EUR per night is within the 120 EUR limit.",
+      "reasoning": "Hotel Centar Lux receipt for 1 night single room accommodation. Approved: 110.00 EUR per night is within the 120 EUR limit.",
       "findings": []
     }
   },
@@ -204,7 +204,7 @@
       "taxi": false,
       "accommodation_nights": 0,
       "business_purpose": "clear",
-      "business_purpose_note": "The claim states a lunch with client Omega Ltd, which matches the receipt details.",
+      "business_purpose_note": "The business purpose is a stated lunch with a client.",
       "description_matches_document": true,
       "mismatch_note": "",
       "document_summary": "Terasa Restaurant receipt for lunch items including sea bass, salad, and water.",
@@ -249,10 +249,10 @@
       "taxi": false,
       "accommodation_nights": 0,
       "business_purpose": "clear",
-      "business_purpose_note": "The claim states the venue rental was for a client presentation, matching the conference room rental invoice.",
+      "business_purpose_note": "The employee stated the venue is for a client presentation, matching the room rental invoice.",
       "description_matches_document": true,
       "mismatch_note": "",
-      "document_summary": "Sunce Hotel invoice for conference room rental.",
+      "document_summary": "Sunce Hotel invoice for a conference room rental.",
       "document_date": "2026-12-11",
       "warnings": []
     },
@@ -261,7 +261,7 @@
       "category": "services",
       "amount_eur": 150.0,
       "decision": "APPROVED",
-      "reasoning": "Sunce Hotel invoice for conference room rental. Approved: services purchase of 150.00 EUR is within the 200 EUR limit.",
+      "reasoning": "Sunce Hotel invoice for a conference room rental. Approved: services purchase of 150.00 EUR is within the 200 EUR limit.",
       "findings": []
     }
   },
@@ -308,10 +308,10 @@
       "taxi": false,
       "accommodation_nights": 0,
       "business_purpose": "clear",
-      "business_purpose_note": "The employee stated the meal was lunch during the workday, which matches the receipt items.",
+      "business_purpose_note": "The employee stated the lunch was during the workday and the receipt is from a bistro at lunchtime.",
       "description_matches_document": true,
       "mismatch_note": "",
-      "document_summary": "Mala Kuhinja Bistro receipt for lunch items including vegetable pasta, Greek salad, and lemonade.",
+      "document_summary": "Mala Kuhinja Bistro receipt for lunch including pasta, salad, and lemonade.",
       "document_date": "2026-12-14",
       "warnings": []
     },
@@ -320,7 +320,7 @@
       "category": "meal",
       "amount_eur": 25.0,
       "decision": "APPROVED",
-      "reasoning": "Mala Kuhinja Bistro receipt for lunch items including vegetable pasta, Greek salad, and lemonade. Approved: meal of 25.00 EUR is within the 30 EUR meal limit.",
+      "reasoning": "Mala Kuhinja Bistro receipt for lunch including pasta, salad, and lemonade. Approved: meal of 25.00 EUR is within the 30 EUR meal limit.",
       "findings": []
     }
   },
@@ -353,10 +353,10 @@
       "taxi": false,
       "accommodation_nights": 0,
       "business_purpose": "clear",
-      "business_purpose_note": "The claim clearly states a project management software license consistent with the invoice.",
+      "business_purpose_note": "The claim clearly states a software license for project management consistent with the invoice.",
       "description_matches_document": true,
       "mismatch_note": "",
-      "document_summary": "Invoice from Travel Tech d.o.o. for a project management software license.",
+      "document_summary": "Travel Tech d.o.o. invoice for project management software license.",
       "document_date": "2026-12-03",
       "warnings": []
     },
@@ -365,7 +365,7 @@
       "category": "software",
       "amount_eur": 80.0,
       "decision": "APPROVED",
-      "reasoning": "Invoice from Travel Tech d.o.o. for a project management software license. Approved: software purchase of 80.00 EUR is within the 200 EUR limit.",
+      "reasoning": "Travel Tech d.o.o. invoice for project management software license. Approved: software purchase of 80.00 EUR is within the 200 EUR limit.",
       "findings": []
     }
   },
@@ -412,10 +412,10 @@
       "taxi": false,
       "accommodation_nights": 0,
       "business_purpose": "clear",
-      "business_purpose_note": "Lunch during the workday is a clear business meal purpose.",
+      "business_purpose_note": "The employee stated the meal was for lunch during the workday.",
       "description_matches_document": true,
       "mismatch_note": "",
-      "document_summary": "Kod Lale Restaurant receipt for lunch items.",
+      "document_summary": "Kod Lale Restaurant receipt for lunch including soup, burger patty, and apple juice.",
       "document_date": "2026-12-01",
       "warnings": []
     },
@@ -478,7 +478,7 @@
       "taxi": false,
       "accommodation_nights": 0,
       "business_purpose": "clear",
-      "business_purpose_note": "The claim states a lunch with client Delta Ltd which matches the restaurant receipt.",
+      "business_purpose_note": "The employee stated a lunch with client Delta Ltd which matches the restaurant receipt.",
       "description_matches_document": true,
       "mismatch_note": "",
       "document_summary": "Dunavska Terasa Restaurant receipt for lunch items including beef steak, chocolate souffle, and water.",
@@ -537,9 +537,9 @@
       "taxi": false,
       "accommodation_nights": 0,
       "business_purpose": "personal",
-      "business_purpose_note": "The receipt is for a wireless game controller and a video game from a gaming store.",
+      "business_purpose_note": "The receipt shows video games and a game controller which are personal items.",
       "description_matches_document": false,
-      "mismatch_note": "The claim is for a headset for online meetings, but the receipt shows a game controller and a video game.",
+      "mismatch_note": "Employee claimed a headset for online meetings, but the receipt shows a wireless game controller and a sports simulation video game bought from a gaming store.",
       "document_summary": "Gaming World receipt for a wireless game controller and a video game.",
       "document_date": "2026-12-14",
       "warnings": []
@@ -589,7 +589,7 @@
       "taxi": false,
       "accommodation_nights": 0,
       "business_purpose": "missing",
-      "business_purpose_note": "The employee described the expense as misc which is vague and lacks a concrete business reason.",
+      "business_purpose_note": "The employee described the purpose vaguely as misc.",
       "description_matches_document": true,
       "mismatch_note": "",
       "document_summary": "Plus Agency invoice for services as agreed.",
@@ -601,11 +601,11 @@
       "category": "services",
       "amount_eur": 60.0,
       "decision": "MANUAL_REVIEW",
-      "reasoning": "No clear business purpose is given (The employee described the expense as misc which is vague and lacks a concrete business reason). Reviewer should check: ask the employee for the business purpose and what exactly was bought.",
+      "reasoning": "No clear business purpose is given (The employee described the purpose vaguely as misc). Reviewer should check: ask the employee for the business purpose and what exactly was bought.",
       "findings": [
         {
           "severity": "MANUAL_REVIEW",
-          "message": "No clear business purpose is given (The employee described the expense as misc which is vague and lacks a concrete business reason).",
+          "message": "No clear business purpose is given (The employee described the purpose vaguely as misc).",
           "check": "ask the employee for the business purpose and what exactly was bought",
           "blocking": false
         }
@@ -648,10 +648,10 @@
       "taxi": false,
       "accommodation_nights": 0,
       "business_purpose": "clear",
-      "business_purpose_note": "The claimed keyboard and mouse are standard hardware for office work.",
+      "business_purpose_note": "The claimed keyboard and mouse are standard equipment for a software company employee.",
       "description_matches_document": true,
       "mismatch_note": "",
-      "document_summary": "Office Market d.o.o. receipt for a mechanical keyboard and wireless mouse.",
+      "document_summary": "Office Market receipt for a mechanical keyboard and wireless mouse.",
       "document_date": "2026-12-10",
       "warnings": []
     },
@@ -660,7 +660,7 @@
       "category": "equipment",
       "amount_eur": 200.0,
       "decision": "APPROVED",
-      "reasoning": "Office Market d.o.o. receipt for a mechanical keyboard and wireless mouse. Approved: equipment purchase of 200.00 EUR is within the 200 EUR limit.",
+      "reasoning": "Office Market receipt for a mechanical keyboard and wireless mouse. Approved: equipment purchase of 200.00 EUR is within the 200 EUR limit.",
       "findings": []
     }
   },
@@ -693,10 +693,10 @@
       "taxi": false,
       "accommodation_nights": 0,
       "business_purpose": "clear",
-      "business_purpose_note": "The employee stated taking a bus to the airport which matches the bus ticket.",
+      "business_purpose_note": "Bus trip to the airport matches the claimed travel purpose.",
       "description_matches_document": true,
       "mismatch_note": "",
-      "document_summary": "AutoLinija Sever d.o.o. bus ticket from Novi Sad to Belgrade airport.",
+      "document_summary": "AutoLinija Sever d.o.o. bus ticket from Novi Sad to Belgrade Airport.",
       "document_date": "2026-12-12",
       "warnings": []
     },
@@ -745,10 +745,10 @@
       "taxi": false,
       "accommodation_nights": 0,
       "business_purpose": "clear",
-      "business_purpose_note": "The employee purchased a UI icon pack license for work purposes.",
+      "business_purpose_note": "The employee stated a UI icon pack license for design work.",
       "description_matches_document": true,
       "mismatch_note": "",
-      "document_summary": "DesignKit Studio OÜ invoice for a single seat icon pack license.",
+      "document_summary": "DesignKit Studio OÜ invoice for an icon pack license.",
       "document_date": "2026-12-11",
       "warnings": []
     },
@@ -757,7 +757,7 @@
       "category": "software",
       "amount_eur": 49.0,
       "decision": "APPROVED",
-      "reasoning": "DesignKit Studio OÜ invoice for a single seat icon pack license. Approved: software purchase of 49.00 EUR is within the 200 EUR limit.",
+      "reasoning": "DesignKit Studio OÜ invoice for an icon pack license. Approved: software purchase of 49.00 EUR is within the 200 EUR limit.",
       "findings": []
     }
   },
@@ -790,7 +790,7 @@
       "taxi": false,
       "accommodation_nights": 0,
       "business_purpose": "clear",
-      "business_purpose_note": "The employee is claiming a refund for a returned mouse.",
+      "business_purpose_note": "The claim is for a refund on a returned mouse.",
       "description_matches_document": true,
       "mismatch_note": "",
       "document_summary": "TechShop d.o.o. credit note for a returned wireless mouse.",
@@ -842,10 +842,10 @@
       "taxi": false,
       "accommodation_nights": 1,
       "business_purpose": "clear",
-      "business_purpose_note": "The business purpose of trade fair accommodation is clearly stated and consistent with the hotel invoice.",
+      "business_purpose_note": "Accommodation for a trade fair in Vienna.",
       "description_matches_document": true,
       "mismatch_note": "",
-      "document_summary": "Hotel Alpenblick invoice for a single room for 1 night.",
+      "document_summary": "Hotel Alpenblick invoice for a single room night.",
       "document_date": "2026-12-11",
       "warnings": []
     },
@@ -854,7 +854,7 @@
       "category": "accommodation",
       "amount_eur": 115.0,
       "decision": "APPROVED",
-      "reasoning": "Hotel Alpenblick invoice for a single room for 1 night. Approved: 115.00 EUR per night is within the 120 EUR limit.",
+      "reasoning": "Hotel Alpenblick invoice for a single room night. Approved: 115.00 EUR per night is within the 120 EUR limit.",
       "findings": []
     }
   },
@@ -875,7 +875,7 @@
       "total_amount": 140.0,
       "line_items": [
         {
-          "description": "Single room, 1 night",
+          "description": "Single room, 1 night (03.12-04.12)",
           "amount": 110.0,
           "category": "accommodation",
           "is_alcohol": false,
@@ -901,10 +901,10 @@
       "taxi": false,
       "accommodation_nights": 1,
       "business_purpose": "clear",
-      "business_purpose_note": "The business purpose of a business trip to Belgrade is clearly stated and matches the hotel stay.",
+      "business_purpose_note": "The business trip to Belgrade is supported by accommodation, dinner, and parking on the invoice.",
       "description_matches_document": true,
       "mismatch_note": "",
-      "document_summary": "Hotel Centar Lux invoice for one night accommodation, dinner, and parking.",
+      "document_summary": "Hotel Centar Lux invoice for 1 night accommodation, dinner, and parking.",
       "document_date": "2026-12-04",
       "warnings": []
     },
@@ -913,7 +913,7 @@
       "category": "accommodation",
       "amount_eur": 140.0,
       "decision": "APPROVED",
-      "reasoning": "Hotel Centar Lux invoice for one night accommodation, dinner, and parking. Approved: meal of 20.00 EUR is within the 30 EUR meal limit; 110.00 EUR per night is within the 120 EUR limit.",
+      "reasoning": "Hotel Centar Lux invoice for 1 night accommodation, dinner, and parking. Approved: meal of 20.00 EUR is within the 30 EUR meal limit; 110.00 EUR per night is within the 120 EUR limit.",
       "findings": []
     }
   },
@@ -946,10 +946,10 @@
       "taxi": false,
       "accommodation_nights": 0,
       "business_purpose": "clear",
-      "business_purpose_note": "The employee stated the purpose is a laptop for work, which matches the purchased item.",
+      "business_purpose_note": "The employee stated a clear business purpose of purchasing a laptop for work.",
       "description_matches_document": true,
       "mismatch_note": "",
-      "document_summary": "TechShop receipt for a laptop.",
+      "document_summary": "TechShop d.o.o. receipt for a 14-inch laptop.",
       "document_date": "2026-12-10",
       "warnings": []
     },
@@ -1005,10 +1005,10 @@
       "taxi": false,
       "accommodation_nights": 0,
       "business_purpose": "clear",
-      "business_purpose_note": "The claim states lunch with a client and the receipt is from a cafe for meals.",
+      "business_purpose_note": "The employee had a lunch meeting with a client.",
       "description_matches_document": true,
       "mismatch_note": "",
-      "document_summary": "Receipt from The Brew Café for lunch meals and water.",
+      "document_summary": "The Brew Café receipt for pasta and water.",
       "document_date": "2026-12-08",
       "warnings": []
     },
@@ -1017,7 +1017,7 @@
       "category": "meal",
       "amount_eur": 24.8,
       "decision": "APPROVED",
-      "reasoning": "Receipt from The Brew Café for lunch meals and water. Approved: meal of 24.80 EUR is within the 80 EUR client meal limit (Muller GmbH).",
+      "reasoning": "The Brew Café receipt for pasta and water. Approved: meal of 24.80 EUR is within the 80 EUR client meal limit (Muller GmbH).",
       "findings": []
     }
   },
@@ -1050,10 +1050,10 @@
       "taxi": true,
       "accommodation_nights": 0,
       "business_purpose": "clear",
-      "business_purpose_note": "The employee stated the purpose was a taxi to a meeting with a client.",
+      "business_purpose_note": "Taxi ride to a client meeting stated in description.",
       "description_matches_document": true,
       "mismatch_note": "",
-      "document_summary": "Taxi Brzi d.o.o. taxi receipt for a ride.",
+      "document_summary": "Taxi Brzi d.o.o. taxi ride.",
       "document_date": "2026-12-15",
       "warnings": []
     },
@@ -1062,7 +1062,7 @@
       "category": "transport",
       "amount_eur": 14.0,
       "decision": "APPROVED",
-      "reasoning": "Taxi Brzi d.o.o. taxi receipt for a ride. Approved: taxi ride for a business purpose.",
+      "reasoning": "Taxi Brzi d.o.o. taxi ride. Approved: taxi ride for a business purpose.",
       "findings": []
     }
   },
@@ -1095,7 +1095,7 @@
       "taxi": false,
       "accommodation_nights": 0,
       "business_purpose": "clear",
-      "business_purpose_note": "Business card printing is a clear work-related expense.",
+      "business_purpose_note": "The claim is for business card printing which is consistent with the business purpose.",
       "description_matches_document": true,
       "mismatch_note": "",
       "document_summary": "Print Studio Plus receipt for business card printing.",
@@ -1154,7 +1154,7 @@
       "taxi": false,
       "accommodation_nights": 2,
       "business_purpose": "clear",
-      "business_purpose_note": "The claim states a client meeting in Amsterdam, which is consistent with hotel accommodation.",
+      "business_purpose_note": "The claim states a client meeting in Amsterdam and the hotel invoice is for accommodation during those dates.",
       "description_matches_document": true,
       "mismatch_note": "",
       "document_summary": "Canal View Hotel invoice for two nights of accommodation.",
@@ -1220,10 +1220,10 @@
       "taxi": false,
       "accommodation_nights": 0,
       "business_purpose": "clear",
-      "business_purpose_note": "The employee stated they had lunch during the workday, which matches the restaurant receipt.",
+      "business_purpose_note": "The employee stated the lunch was during the workday and the receipt is from a restaurant at lunchtime.",
       "description_matches_document": true,
       "mismatch_note": "",
-      "document_summary": "Kod Lale Restaurant receipt for lunch items totaling 18.00 EUR.",
+      "document_summary": "Kod Lale Restaurant receipt for a lunch including soup, burger, and apple juice.",
       "document_date": "2026-12-01",
       "warnings": []
     },
@@ -1272,10 +1272,10 @@
       "taxi": false,
       "accommodation_nights": 0,
       "business_purpose": "clear",
-      "business_purpose_note": "The employee stated taking the airport bus to the city centre.",
+      "business_purpose_note": "The employee took the airport bus to the city centre in Budapest for a business trip.",
       "description_matches_document": true,
       "mismatch_note": "",
-      "document_summary": "Airport Express Bus Kft. receipt for a single bus ticket from the airport to the city centre.",
+      "document_summary": "Airport Express Bus Kft. receipt for a single airport to city centre bus ticket.",
       "document_date": "2026-12-16",
       "warnings": []
     },
@@ -1284,7 +1284,7 @@
       "category": "transport",
       "amount_eur": 9.0,
       "decision": "APPROVED",
-      "reasoning": "Airport Express Bus Kft. receipt for a single bus ticket from the airport to the city centre. Approved: public transport is always reimbursed.",
+      "reasoning": "Airport Express Bus Kft. receipt for a single airport to city centre bus ticket. Approved: public transport is always reimbursed.",
       "findings": []
     }
   },
@@ -1317,7 +1317,7 @@
       "taxi": false,
       "accommodation_nights": 0,
       "business_purpose": "clear",
-      "business_purpose_note": "The employee stated the purpose is business card printing, which matches the receipt.",
+      "business_purpose_note": "Business card printing is clearly stated for professional use.",
       "description_matches_document": true,
       "mismatch_note": "",
       "document_summary": "Print Studio Plus receipt for business card printing.",
@@ -1376,10 +1376,10 @@
       "taxi": false,
       "accommodation_nights": 0,
       "business_purpose": "clear",
-      "business_purpose_note": "The claimed online course and technical book align with professional development for a software company employee.",
+      "business_purpose_note": "The employee stated a clear business purpose for professional development via online course and book.",
       "description_matches_document": true,
       "mismatch_note": "",
-      "document_summary": "EduPoint invoice for an online course and a technical book.",
+      "document_summary": "EduPoint d.o.o. invoice for an online course and a software architecture book.",
       "document_date": "2026-12-07",
       "warnings": []
     },
@@ -1388,7 +1388,7 @@
       "category": "services",
       "amount_eur": 150.0,
       "decision": "APPROVED",
-      "reasoning": "EduPoint invoice for an online course and a technical book. Approved: services purchase of 150.00 EUR is within the 200 EUR limit.",
+      "reasoning": "EduPoint d.o.o. invoice for an online course and a software architecture book. Approved: services purchase of 150.00 EUR is within the 200 EUR limit.",
       "findings": []
     }
   },
@@ -1421,7 +1421,7 @@
       "taxi": false,
       "accommodation_nights": 0,
       "business_purpose": "clear",
-      "business_purpose_note": "The business purpose is to translate a contract for a client.",
+      "business_purpose_note": "The claim states contract translation for a client, which matches the invoice for translation services.",
       "description_matches_document": true,
       "mismatch_note": "",
       "document_summary": "Rec Translation Agency invoice for contract translation services.",
@@ -1480,10 +1480,10 @@
       "taxi": false,
       "accommodation_nights": 0,
       "business_purpose": "clear",
-      "business_purpose_note": "The claimed dinner on a business trip matches the restaurant receipt.",
+      "business_purpose_note": "Dinner on a business trip matches the restaurant receipt.",
       "description_matches_document": true,
       "mismatch_note": "",
-      "document_summary": "Stari Grad Restaurant receipt for dinner items including beef steak, salad, and water.",
+      "document_summary": "Stari Grad Restaurant receipt for dinner items totaling 40.00 EUR.",
       "document_date": "2026-12-03",
       "warnings": []
     },
@@ -1492,7 +1492,7 @@
       "category": "meal",
       "amount_eur": 40.0,
       "decision": "REJECTED",
-      "reasoning": "Stari Grad Restaurant receipt for dinner items including beef steak, salad, and water. Meal of 40.00 EUR exceeds the 30 EUR meal limit.",
+      "reasoning": "Stari Grad Restaurant receipt for dinner items totaling 40.00 EUR. Meal of 40.00 EUR exceeds the 30 EUR meal limit.",
       "findings": [
         {
           "severity": "REJECTED",
@@ -1539,10 +1539,10 @@
       "taxi": false,
       "accommodation_nights": 0,
       "business_purpose": "missing",
-      "business_purpose_note": "The claim description is generic and does not specify a business purpose.",
+      "business_purpose_note": "The claim description is vague and gives no concrete business reason.",
       "description_matches_document": true,
       "mismatch_note": "",
-      "document_summary": "Mix Store receipt for miscellaneous items totaling 45.00 EUR.",
+      "document_summary": "Mix Store receipt for unspecified items totaling 45.00 EUR.",
       "document_date": "2026-12-13",
       "warnings": []
     },
@@ -1551,11 +1551,11 @@
       "category": "other",
       "amount_eur": 45.0,
       "decision": "MANUAL_REVIEW",
-      "reasoning": "No clear business purpose is given (The claim description is generic and does not specify a business purpose). Reviewer should check: ask the employee for the business purpose and what exactly was bought.",
+      "reasoning": "No clear business purpose is given (The claim description is vague and gives no concrete business reason). Reviewer should check: ask the employee for the business purpose and what exactly was bought.",
       "findings": [
         {
           "severity": "MANUAL_REVIEW",
-          "message": "No clear business purpose is given (The claim description is generic and does not specify a business purpose).",
+          "message": "No clear business purpose is given (The claim description is vague and gives no concrete business reason).",
           "check": "ask the employee for the business purpose and what exactly was bought",
           "blocking": false
         }
@@ -1605,7 +1605,7 @@
       "taxi": false,
       "accommodation_nights": 0,
       "business_purpose": "clear",
-      "business_purpose_note": "The claim states the purchase is for a new colleague's equipment, license, and setup.",
+      "business_purpose_note": "The claim states a clear business purpose of purchasing equipment, license, and setup for a new colleague.",
       "description_matches_document": true,
       "mismatch_note": "",
       "document_summary": "TechShop d.o.o. invoice for a laptop, software license, and installation services.",
@@ -1657,10 +1657,10 @@
       "taxi": false,
       "accommodation_nights": 0,
       "business_purpose": "clear",
-      "business_purpose_note": "The claim states a workday in Ljubljana, matching the coworking space day pass invoice.",
+      "business_purpose_note": "The claim states working at a coworking space in Ljubljana, which matches the invoice for a day pass.",
       "description_matches_document": true,
       "mismatch_note": "",
-      "document_summary": "Coworking Hub Ljubljana d.o.o. invoice for a day pass.",
+      "document_summary": "Coworking Hub Ljubljana invoice for a day pass.",
       "document_date": "2026-12-15",
       "warnings": []
     },
@@ -1669,7 +1669,7 @@
       "category": "services",
       "amount_eur": 35.0,
       "decision": "APPROVED",
-      "reasoning": "Coworking Hub Ljubljana d.o.o. invoice for a day pass. Approved: services purchase of 35.00 EUR is within the 200 EUR limit.",
+      "reasoning": "Coworking Hub Ljubljana invoice for a day pass. Approved: services purchase of 35.00 EUR is within the 200 EUR limit.",
       "findings": []
     }
   },
@@ -1702,7 +1702,7 @@
       "taxi": false,
       "accommodation_nights": 0,
       "business_purpose": "clear",
-      "business_purpose_note": "The employee stated bus travel for a client meeting.",
+      "business_purpose_note": "The claim states bus travel to a client meeting.",
       "description_matches_document": true,
       "mismatch_note": "",
       "document_summary": "AutoLinija Sever d.o.o. bus ticket from Novi Sad to Belgrade.",
@@ -1747,10 +1747,10 @@
       "taxi": true,
       "accommodation_nights": 0,
       "business_purpose": "doubtful",
-      "business_purpose_note": "A taxi ride at 3:10 AM on a Saturday makes a business meeting purpose implausible.",
+      "business_purpose_note": "A taxi ride at 03:10 on a Saturday makes a business meeting purpose doubtful.",
       "description_matches_document": true,
       "mismatch_note": "",
-      "document_summary": "Taxi Brzi d.o.o. receipt for a taxi ride.",
+      "document_summary": "Taxi receipt from Taxi Brzi d.o.o. for a ride.",
       "document_date": "2026-12-12",
       "warnings": []
     },
@@ -1759,11 +1759,11 @@
       "category": "transport",
       "amount_eur": 12.0,
       "decision": "MANUAL_REVIEW",
-      "reasoning": "The stated business purpose is doubtful (A taxi ride at 3:10 AM on a Saturday makes a business meeting purpose implausible); taxi is only reimbursed for business. Reviewer should check: confirm the business purpose with the employee or their manager.",
+      "reasoning": "The stated business purpose is doubtful (A taxi ride at 03:10 on a Saturday makes a business meeting purpose doubtful); taxi is only reimbursed for business. Reviewer should check: confirm the business purpose with the employee or their manager.",
       "findings": [
         {
           "severity": "MANUAL_REVIEW",
-          "message": "The stated business purpose is doubtful (A taxi ride at 3:10 AM on a Saturday makes a business meeting purpose implausible); taxi is only reimbursed for business.",
+          "message": "The stated business purpose is doubtful (A taxi ride at 03:10 on a Saturday makes a business meeting purpose doubtful); taxi is only reimbursed for business.",
           "check": "confirm the business purpose with the employee or their manager",
           "blocking": false
         }
@@ -1799,7 +1799,7 @@
       "taxi": false,
       "accommodation_nights": 0,
       "business_purpose": "clear",
-      "business_purpose_note": "The claim states the purchase of a monitor for work, which matches the equipment purchased.",
+      "business_purpose_note": "The employee claimed a monitor for work, which is supported by the receipt for a Full HD monitor.",
       "description_matches_document": true,
       "mismatch_note": "",
       "document_summary": "TechShop receipt for a 24\" Full HD monitor.",
@@ -1844,10 +1844,10 @@
       "taxi": false,
       "accommodation_nights": 0,
       "business_purpose": "clear",
-      "business_purpose_note": "The claim is for a refund for a cancelled software subscription.",
+      "business_purpose_note": "The refund corresponds to a software subscription plan for company use.",
       "description_matches_document": true,
       "mismatch_note": "",
-      "document_summary": "CloudNote Ltd credit note for a cancelled software subscription.",
+      "document_summary": "CloudNote Ltd credit note for a software plan refund.",
       "document_date": "2026-12-16",
       "warnings": []
     },
@@ -1896,9 +1896,9 @@
       "taxi": false,
       "accommodation_nights": 0,
       "business_purpose": "clear",
-      "business_purpose_note": "The claim states the room is for a team workshop, matching the invoice for workshop room rental.",
-      "description_matches_document": true,
-      "mismatch_note": "",
+      "business_purpose_note": "The claim states the room is for a team workshop, which matches the invoice for workshop room rental.",
+      "description_matches_document": false,
+      "mismatch_note": "The vendor is a car dealership, which is an implausible supplier for a workshop room rental.",
       "document_summary": "Voznja Car Dealership Ltd invoice for a workshop room rental.",
       "document_date": "2026-12-09",
       "warnings": []
@@ -1907,9 +1907,16 @@
       "id": "36",
       "category": "services",
       "amount_eur": 120.0,
-      "decision": "APPROVED",
-      "reasoning": "Voznja Car Dealership Ltd invoice for a workshop room rental. Approved: services purchase of 120.00 EUR is within the 200 EUR limit.",
-      "findings": []
+      "decision": "MANUAL_REVIEW",
+      "reasoning": "The claim description does not match the document: The vendor is a car dealership, which is an implausible supplier for a workshop room rental. Reviewer should check: verify with the employee what was actually purchased.",
+      "findings": [
+        {
+          "severity": "MANUAL_REVIEW",
+          "message": "The claim description does not match the document: The vendor is a car dealership, which is an implausible supplier for a workshop room rental.",
+          "check": "verify with the employee what was actually purchased",
+          "blocking": false
+        }
+      ]
     }
   },
   {
@@ -1941,10 +1948,10 @@
       "taxi": false,
       "accommodation_nights": 0,
       "business_purpose": "clear",
-      "business_purpose_note": "The claim specifies a train trip for a client visit.",
+      "business_purpose_note": "The claim states a train trip for a client visit.",
       "description_matches_document": true,
       "mismatch_note": "",
-      "document_summary": "RailConnect GmbH train ticket from Berlin to Hamburg.",
+      "document_summary": "RailConnect GmbH train ticket for Berlin to Hamburg.",
       "document_date": "2026-12-09",
       "warnings": []
     },
@@ -1953,7 +1960,7 @@
       "category": "transport",
       "amount_eur": 59.9,
       "decision": "APPROVED",
-      "reasoning": "RailConnect GmbH train ticket from Berlin to Hamburg. Approved: public transport is always reimbursed.",
+      "reasoning": "RailConnect GmbH train ticket for Berlin to Hamburg. Approved: public transport is always reimbursed.",
       "findings": []
     }
   },
@@ -1986,10 +1993,10 @@
       "taxi": false,
       "accommodation_nights": 0,
       "business_purpose": "clear",
-      "business_purpose_note": "The claim states a monthly license for a note-taking tool, matching the invoice for CloudNote Pro.",
+      "business_purpose_note": "The claim clearly states a monthly license for a note-taking tool consistent with the software invoice.",
       "description_matches_document": true,
       "mismatch_note": "",
-      "document_summary": "CloudNote Ltd invoice for a monthly CloudNote Pro software subscription.",
+      "document_summary": "CloudNote Ltd invoice for monthly CloudNote Pro plan software license.",
       "document_date": "2026-12-04",
       "warnings": []
     },
@@ -1998,7 +2005,7 @@
       "category": "software",
       "amount_eur": 12.0,
       "decision": "APPROVED",
-      "reasoning": "CloudNote Ltd invoice for a monthly CloudNote Pro software subscription. Approved: software purchase of 12.00 EUR is within the 200 EUR limit.",
+      "reasoning": "CloudNote Ltd invoice for monthly CloudNote Pro plan software license. Approved: software purchase of 12.00 EUR is within the 200 EUR limit.",
       "findings": []
     }
   },
@@ -2031,7 +2038,7 @@
       "taxi": false,
       "accommodation_nights": 0,
       "business_purpose": "clear",
-      "business_purpose_note": "The employee stated the purchase of a monthly city transport pass which matches the receipt for a monthly pass.",
+      "business_purpose_note": "The monthly city transport pass is for commuting and work travel.",
       "description_matches_document": true,
       "mismatch_note": "",
       "document_summary": "GSP Linija d.o.o. receipt for a monthly city transport pass.",
@@ -2083,10 +2090,10 @@
       "taxi": false,
       "accommodation_nights": 0,
       "business_purpose": "clear",
-      "business_purpose_note": "Breakfast during a business trip is a clear business purpose.",
+      "business_purpose_note": "Breakfast on a business trip is a clear and plausible business purpose.",
       "description_matches_document": true,
       "mismatch_note": "",
-      "document_summary": "Zlatni Klas Bakery receipt for pastry and yogurt.",
+      "document_summary": "Zlatni Klas Bakery receipt for breakfast items.",
       "document_date": "2026-12-11",
       "warnings": []
     },
@@ -2095,7 +2102,7 @@
       "category": "meal",
       "amount_eur": 6.0,
       "decision": "APPROVED",
-      "reasoning": "Zlatni Klas Bakery receipt for pastry and yogurt. Approved: meal of 6.00 EUR is within the 30 EUR meal limit.",
+      "reasoning": "Zlatni Klas Bakery receipt for breakfast items. Approved: meal of 6.00 EUR is within the 30 EUR meal limit.",
       "findings": []
     }
   }

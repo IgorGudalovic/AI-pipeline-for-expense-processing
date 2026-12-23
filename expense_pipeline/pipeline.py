@@ -15,8 +15,8 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 from .extraction import Extraction, extract
-from .llm import GeminiClient, LLMError
-from .loader import Claim, Document, load_claims, load_document, load_policy
+from .llm import GeminiClient, LLMError, QuotaExhausted
+from .loader import Claim, Document, load_claims, load_document, load_policy, parse_total
 from .rules import MANUAL_REVIEW, Result, evaluate
 
 log = logging.getLogger("expense_pipeline")
@@ -93,14 +93,21 @@ def run(args: argparse.Namespace) -> int:
 
     extractions: dict[str, Extraction] = {}
     failures: dict[str, str] = {}
+    quota_error: str | None = None
     for n, c in enumerate(claims, 1):
         doc = docs.get(c.document)
+        if quota_error:
+            failures[c.id] = quota_error
+            continue
         if doc is None:
             failures[c.id] = f"document {c.document} not found"
             continue
         try:
             extractions[c.id] = extract(client, c, doc, policy)
             log.info("[%d/%d] claim %s: extracted %s", n, len(claims), c.id, c.document)
+        except QuotaExhausted as exc:
+            log.error("[%d/%d] claim %s: %s; skipping the remaining claims", n, len(claims), c.id, exc)
+            quota_error = failures[c.id] = f"AI model unavailable: {exc}"
         except LLMError as exc:
             log.error("[%d/%d] claim %s: AI step failed: %s", n, len(claims), c.id, exc)
             failures[c.id] = f"AI model unavailable: {exc}"
@@ -114,7 +121,8 @@ def run(args: argparse.Namespace) -> int:
         if c.id in failures:
             results.append(failure_result(c, failures[c.id]))
         else:
-            results.append(evaluate(c, extractions[c.id], duplicates.get(c.id)))
+            doc = docs[c.document]
+            results.append(evaluate(c, extractions[c.id], duplicates.get(c.id), parse_total(doc.text)))
 
     write_results(args.output, results)
     if args.details:

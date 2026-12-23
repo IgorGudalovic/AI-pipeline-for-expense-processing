@@ -40,8 +40,10 @@ Judgement guidance:
   3am on Saturday); "missing" if the description is vague/generic ("misc", "expenses") or the
   document items are unspecified; "personal" if the document clearly shows a personal expense.
 - description_matches_document: false if what the employee describes is not what the
-  document shows (e.g. claims a headset, receipt shows a video game) or if the vendor is an
-  implausible supplier for the claimed item/service.
+  document shows (e.g. claims a headset, receipt shows a video game) OR if the vendor's line of
+  business is an implausible supplier for the claimed item/service (e.g. a room rental invoiced
+  by a car dealership, a laptop bought at a grocery store). Check the vendor name every time;
+  explain the concern in mismatch_note.
 - client_meal / client_name: client_meal is true only if the claim says the meal was with a
   client; client_name is the client's name as stated (company or person), else empty.
 - taxi: true if any transport item is a taxi ride.

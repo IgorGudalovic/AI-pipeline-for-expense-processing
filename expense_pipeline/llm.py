@@ -25,6 +25,10 @@ class LLMError(RuntimeError):
     """Raised when the model cannot produce a usable answer after all retries."""
 
 
+class QuotaExhausted(LLMError):
+    """Daily quota used up: retrying within this run cannot succeed."""
+
+
 class RateLimiter:
     """Sliding-window limiter: at most `rpm` calls in any 60 second window."""
 
@@ -126,6 +130,9 @@ class GeminiClient:
                     self._sleep_backoff(attempt, last_error)
                     continue
 
+            if resp.status_code == 429 and self._is_daily_quota(resp):
+                raise QuotaExhausted("daily request quota exhausted (resets at midnight Pacific time)")
+
             if resp.status_code in RETRYABLE_STATUS:
                 last_error = f"HTTP {resp.status_code}"
                 self._sleep_backoff(attempt, last_error, self._server_retry_delay(resp))
@@ -141,6 +148,11 @@ class GeminiClient:
         candidate = payload["candidates"][0]
         text = "".join(p.get("text", "") for p in candidate["content"]["parts"])
         return json.loads(text)
+
+    @staticmethod
+    def _is_daily_quota(resp: requests.Response) -> bool:
+        """Per-day quota violations name a *PerDay* quota id; per-minute ones are retryable."""
+        return bool(re.search(r"PerDay", resp.text))
 
     @staticmethod
     def _server_retry_delay(resp: requests.Response) -> float | None:

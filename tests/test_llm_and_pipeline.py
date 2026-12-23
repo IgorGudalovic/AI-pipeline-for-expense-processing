@@ -57,3 +57,23 @@ def test_duplicate_detection_on_real_documents():
     docs = {c.document: load_document(DOCS / c.document) for c in claims}
     dupes = find_duplicates(claims, docs)
     assert dupes == {"8": ["23"], "23": ["8"]}
+
+
+def test_daily_quota_stops_immediately(monkeypatch):
+    import pytest
+    from expense_pipeline.llm import QuotaExhausted
+
+    calls = []
+    client = GeminiClient("k", "m", rpm=100)
+    body = '{"error": {"details": [{"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier"}]}}'
+    monkeypatch.setattr(client.session, "post", lambda *a, **kw: calls.append(1) or FakeResp(429, text=body))
+    with pytest.raises(QuotaExhausted):
+        client.generate_json("s", "u", {})
+    assert len(calls) == 1
+
+
+def test_parse_total_from_real_pdfs():
+    from expense_pipeline.loader import parse_total
+    assert parse_total(load_document(DOCS / "document_894.pdf").text) == 140.0
+    assert parse_total(load_document(DOCS / "document_241.pdf").text) == -12.0
+    assert parse_total("no total here") is None

@@ -54,13 +54,28 @@ def primary_category(ex: Extraction) -> str:
     return best if best in CATEGORIES else "other"
 
 
-def evaluate(claim: Claim, ex: Extraction, duplicate_of: list[str] | None = None) -> Result:
+def evaluate(claim: Claim, ex: Extraction, duplicate_of: list[str] | None = None,
+             text_total: float | None = None) -> Result:
+    """Apply the policy.
+
+    `text_total` is the TOTAL parsed deterministically from the PDF text. When present it is
+    the source of truth for the amount, so a model misreading the number cannot change it.
+    """
     findings: list[Finding] = []
     notes: list[str] = []  # positive confirmations for the approved case
     category = primary_category(ex)
     totals = category_totals(ex)
-    doc_total = ex.total_amount
+    doc_total = text_total if text_total is not None else ex.total_amount
     amount = doc_total if ex.currency == "EUR" else claim.amount_eur
+
+    # --- Sanity check of the AI extraction ------------------------------------------
+    items_sum = sum(i.amount for i in ex.line_items)
+    if ex.line_items and abs(items_sum - doc_total) > AMOUNT_TOLERANCE:
+        findings.append(Finding(
+            MANUAL_REVIEW,
+            f"Extracted line items add up to {items_sum:.2f} EUR, not the document total {doc_total:.2f} EUR.",
+            "verify the line items and category against the PDF",
+        ))
 
     # --- Rule 9: duplicate submission -------------------------------------------
     if duplicate_of:

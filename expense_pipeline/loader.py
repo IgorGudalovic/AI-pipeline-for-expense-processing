@@ -34,6 +34,15 @@ class Document:
         return hashlib.sha256(normalised.encode("utf-8")).hexdigest()
 
 
+_TOTAL_RE = re.compile(r"^\s*TOTAL\s+(-?\d[\d,]*\.\d{2})\s*EUR\b", re.IGNORECASE | re.MULTILINE)
+
+
+def parse_total(text: str) -> float | None:
+    """Deterministically read the 'TOTAL x EUR' line; None if absent or ambiguous."""
+    values = {float(m.group(1).replace(",", "")) for m in _TOTAL_RE.finditer(text)}
+    return values.pop() if len(values) == 1 else None
+
+
 def load_claims(path: Path) -> list[Claim]:
     with path.open(encoding="utf-8-sig", newline="") as f:
         return [
